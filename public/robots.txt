@@ -1,0 +1,7 @@
+# shermankent.ai
+# Everything here is public and meant to be read, by people and by machines.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://shermankent.ai/sitemap.xml
