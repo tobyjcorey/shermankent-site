@@ -1,0 +1,24 @@
+# Sherman Kent
+
+> Sherman Kent is an AI Discovery Intelligence Analyst. Every week it produces an Intelligence Briefing for a company, built from that company's own measured data: how AI systems describe the brand, where competitors win, what moved since last week, and what to do next. The customer can then ask the Analyst that wrote the briefing anything about it.
+
+Sherman Kent is built for CMOs and digital marketing teams. It is not a dashboard. The weekly briefing is written from a census of that week's measured answers, and it opens by scoring what the previous week's briefing claimed.
+
+## What the Analyst reads every week
+
+- **Buyer questions, derived from the customer's own site.** A crawl becomes a model of the market: category, three to five real buyer segments, the problems solved and the proof carried. Generic questions are required never to contain the customer's own brand name, so an answer cannot be rigged by the asking. Customers can add their own questions, and those always win.
+- **The weekly intelligence report.** Nineteen reads are run over the week in code and the report is written from that census. It names its own instrument: how many answers, how many questions, which models, which comparison week.
+- **An Analyst that already knows the market.** It holds the brand, every tracked competitor, every buyer question, every source the models read, and everything it said last week. Twenty-seven tools over the customer's own data.
+- **Recommendation tracking, end to end.** Work the customer ships is tied to the exact questions it targeted, and those questions are re-measured every week on six rungs, per model and per buyer, against where they sat the day the work went live.
+- **Trends and the evidence underneath them.** Mention, recommendation and position over time, by model and by buyer. Plus every domain a model cited, ranked by how much it was actually read, with the customer's own site at its true rank.
+- **BrandGraph, the entity layer.** A product, a parent company and a rebrand resolve to one thing before any rate is counted. Competitors are adjudicated against the customer's own graph rather than matched to a list.
+
+## The six rungs
+
+Every tracked question is re-measured each week on six rungs: shipped, read, mentioned, recommended, top three, number one.
+
+## Pages
+
+- [Home](https://shermankent.ai/): what the Analyst does, what it reads, how the weekly briefing works
+- [Customer log in](https://app.shermankent.ai/v2/login)
+- [Request a demo](https://calendly.com/toby-brandcapsule/brandcapsule-beta)
