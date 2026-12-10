@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sherman Kent — Founder Video</title>
+<meta name="description" content="Toby Corey, founder of Sherman Kent. AI Discovery Intelligence.">
+
+<!-- Not for search. This page exists to be sent, not found. -->
+<meta name="robots" content="noindex, nofollow">
+
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Sherman Kent — Founder Video">
+<meta property="og:description" content="Toby Corey, founder of Sherman Kent. AI Discovery Intelligence.">
+<meta property="og:url" content="https://shermankent.ai/startx">
+<meta property="og:image" content="https://shermankent.ai/startx/poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sherman Kent — Founder Video">
+<meta name="twitter:description" content="Toby Corey, founder of Sherman Kent. AI Discovery Intelligence.">
+<meta name="twitter:image" content="https://shermankent.ai/startx/poster.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<style>
+  /* Deliberately single-look dark: the film opens on a black title card and the
+     footage is pillarboxed, so a black page makes the side bars disappear
+     instead of reading as a mistake. */
+  :root {
+    color-scheme: dark;
+    --bg: #000;
+    --fg: #f5f4f2;
+    --muted: #6f6c68;
+    --rule: #1c1b1a;
+    --accent: #c0392b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-block: clamp(24px, 6vh, 64px);
+    padding-inline: 16px;
+    gap: clamp(18px, 3.5vh, 32px);
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 1040px;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 10px;
+    outline: 1px solid var(--rule);
+    outline-offset: 0;
+  }
+
+  footer {
+    width: 100%;
+    max-width: 1040px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  footer .who {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  footer .who .rule {
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin: 0 10px;
+  }
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
+  }
+
+  a:hover, a:focus-visible {
+    color: var(--fg);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    video { border-radius: 6px; }
+    footer { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="stage">
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      poster="/startx/poster.jpg"
+      width="1280" height="720">
+      <source src="/startx/founder-video.mp4" type="video/mp4">
+      Your browser can’t play this video.
+      <a href="/startx/founder-video.mp4">Download it instead.</a>
+    </video>
+  </main>
+
+  <footer>
+    <div class="who">Toby Corey<span class="rule"></span>Founder &amp; CEO</div>
+    <div><a href="https://shermankent.ai/">shermankent.ai</a></div>
+  </footer>
+
+</body>
+</html>
