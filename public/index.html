@@ -52,10 +52,10 @@ img{max-width:100%}
   transition:background .15s,border-color .15s,color .15s}
 .login:hover{background:var(--red);border-color:var(--red);color:#fff}
 .book{display:inline-flex;align-items:center;min-height:44px;padding:11px 22px;
-  border:1px solid var(--red);border-radius:7px;background:var(--red);color:#fff;
+  border:1px solid var(--red);border-radius:7px;background:transparent;color:var(--red);
   text-decoration:none;font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
-  transition:background .15s,border-color .15s}
-.book:hover{background:var(--red-dark);border-color:var(--red-dark)}
+  transition:background .15s,color .15s}
+.book:hover{background:var(--red);color:#fff}
 
 /* ---- hero ---- */
 .hero{position:relative;overflow:hidden;isolation:isolate}
@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(22px,3.4vw,56px) 34px
         <p class="lede">Every week, get an Intelligence Briefing built from your proprietary data. Understand how AI sees your brand, why competitors win, and what to do next. Then talk to the Analyst that wrote it. Ask anything.</p>
         <p class="eyebrow">BUILT FOR CMOS AND DIGITAL MARKETING TEAMS</p>
         <div class="actions">
-          <a class="btn primary" href="/book">Schedule a Demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn primary" href="/book">Book a call <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="#how">See how it works</a>
         </div>
       </div>
