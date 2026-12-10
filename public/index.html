@@ -44,13 +44,18 @@ img{max-width:100%}
 :is(a,button):focus-visible{outline:3px solid #1776d2;outline-offset:3px;border-radius:4px}
 
 /* ---- utility bar ---- */
-.utility{max-width:1522px;margin:auto;display:flex;justify-content:flex-end;
+.utility{max-width:1522px;margin:auto;display:flex;justify-content:flex-end;gap:10px;
   padding:18px clamp(22px,3.4vw,56px) 16px}
 .login{display:inline-flex;align-items:center;min-height:44px;padding:11px 22px;
   border:1px solid #c5c5c5;border-radius:7px;background:rgba(255,255,255,.72);
   text-decoration:none;font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
   transition:background .15s,border-color .15s,color .15s}
 .login:hover{background:var(--red);border-color:var(--red);color:#fff}
+.book{display:inline-flex;align-items:center;min-height:44px;padding:11px 22px;
+  border:1px solid var(--red);border-radius:7px;background:var(--red);color:#fff;
+  text-decoration:none;font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  transition:background .15s,border-color .15s}
+.book:hover{background:var(--red-dark);border-color:var(--red-dark)}
 
 /* ---- hero ---- */
 .hero{position:relative;overflow:hidden;isolation:isolate}
@@ -185,7 +190,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(22px,3.4vw,56px) 34px
 /* ---- 800 and down ---- */
 @media(max-width:800px){
   .utility{padding:14px 22px 10px}
-  .login{min-height:40px;padding:10px 16px;font-size:11px;letter-spacing:.16em}
+  .login,.book{min-height:40px;padding:10px 16px;font-size:11px;letter-spacing:.16em}
   .hero-photo{display:none}
   .hero-inner{padding:18px 23px 26px;text-align:left}
   .brand{width:100%;margin:0;align-items:center}
@@ -213,6 +218,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(22px,3.4vw,56px) 34px
 <body>
 
 <div class="utility">
+  <a class="book" href="/book">Book a call</a>
   <a class="login" href="https://app.shermankent.ai/v2/login">Log in</a>
 </div>
 
