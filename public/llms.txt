@@ -21,4 +21,4 @@ Every tracked question is re-measured each week on six rungs: shipped, read, men
 
 - [Home](https://shermankent.ai/): what the Analyst does, what it reads, how the weekly briefing works
 - [Customer log in](https://app.shermankent.ai/v2/login)
-- [Request a demo](https://calendly.com/toby-brandcapsule/brandcapsule-beta)
+- [Book a call](https://shermankent.ai/book): 30 minutes with Toby Corey
