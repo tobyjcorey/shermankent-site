@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>Book a call | Sherman Kent</title>
+<meta name="description" content="Thirty minutes with Toby Corey, who built Sherman Kent. For marketing and brand teams, agencies, and anyone considering the beta.">
+<link rel="canonical" href="https://shermankent.ai/book">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sherman Kent">
+<meta property="og:title" content="Book a call | Sherman Kent">
+<meta property="og:description" content="Thirty minutes with Toby Corey, who built Sherman Kent. For marketing and brand teams, agencies, and anyone considering the beta.">
+<meta property="og:url" content="https://shermankent.ai/book">
+<meta property="og:image" content="https://shermankent.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sherman Kent, your AI Discovery Intelligence Analyst">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a call | Sherman Kent">
+<meta name="twitter:description" content="Thirty minutes with Toby Corey, who built Sherman Kent.">
+<meta name="twitter:image" content="https://shermankent.ai/og.png">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<style>
+/* Tokens lifted from the home page so this stays one design, not a lookalike. */
+:root{
+  --ink:#111;
+  --body:#575757;
+  --red:#d5321b;
+  --red-dark:#b22a16;
+  --cream:#faf9f6;
+  --panel:#f3f1ec;
+  --line:#d9d7d3;
+  --hair:#c9c6c0;
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+:is(a,button):focus-visible{outline:3px solid #1776d2;outline-offset:3px;border-radius:4px}
+
+/* ---- utility bar ---- */
+.utility{max-width:1522px;margin:auto;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;
+  padding:18px clamp(22px,3.4vw,56px) 16px}
+.backhome{font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:#676767;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
+  transition:color .15s}
+.backhome:hover{color:var(--red)}
+.login{display:inline-flex;align-items:center;min-height:44px;padding:11px 22px;
+  border:1px solid #c5c5c5;border-radius:7px;background:rgba(255,255,255,.72);
+  text-decoration:none;font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  transition:background .15s,border-color .15s,color .15s}
+.login:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ---- booking band ---- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book-inner{max-width:1120px;margin:auto;
+  padding:clamp(40px,4.6vw,76px) clamp(22px,3.4vw,40px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(28px,4vw,56px);align-items:start}
+
+.kicker{font:700 12px/1 var(--sans);letter-spacing:.28em;color:#7d7a74;margin:0 0 16px}
+h1{font-weight:400;font-size:clamp(38px,4.6vw,62px);letter-spacing:-.048em;
+  line-height:1.0;margin:0 0 20px}
+.lede{color:var(--body);font-size:clamp(18px,1.5vw,22px);line-height:1.4;
+  margin:0 0 30px;max-width:46ch}
+
+.who{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+.who li{border-bottom:1px solid var(--line);padding:16px 0;
+  font-size:17px;line-height:1.45;color:#4b4b4b}
+.who b{font-weight:400;color:var(--ink)}
+
+.aside{margin:26px 0 0;font:13px/1.6 var(--sans);color:#6b6b6b}
+.aside a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}
+.aside a:hover{border-bottom-color:var(--red);color:var(--red)}
+
+/* ---- the widget panel ----
+   Calendly's free plan ignores colour parameters, so the booker cannot be
+   repainted to match. Rather than half-matching it, it sits in a white panel
+   with the same hairline border the home page uses on its contrast band:
+   deliberate framing instead of a failed blend. */
+.booker{background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:6px 6px 2px;overflow:hidden}
+.calendly-inline-widget{min-width:280px;height:700px}
+.booker-note{margin:10px 0 0;font:12px/1.5 var(--sans);color:#8a8a8a;text-align:center}
+
+footer{border-top:1px solid var(--line);padding:26px clamp(22px,3.4vw,56px) 34px;
+  font:13px/1.6 var(--sans);color:#666;max-width:1522px;margin:auto;
+  display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer a{text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--red);color:var(--red)}
+
+@media (max-width:860px){
+  .book-inner{grid-template-columns:1fr;gap:30px}
+  h1{font-size:clamp(36px,9vw,50px);letter-spacing:-.04em}
+  .calendly-inline-widget{height:1000px}
+  .login{min-height:40px;padding:10px 16px;font-size:11px;letter-spacing:.16em}
+}
+</style>
+</head>
+<body>
+
+<div class="utility">
+  <a class="backhome" href="/">&larr;&nbsp; Sherman Kent</a>
+  <a class="login" href="https://app.shermankent.ai/v2/login">Log in</a>
+</div>
+
+<main>
+  <section class="band">
+    <div class="book-inner">
+
+      <div>
+        <p class="kicker">BOOK A CALL</p>
+        <h1>Thirty minutes, straight to the point.</h1>
+        <p class="lede">A call with Toby Corey, who built Sherman Kent. No deck, no discovery questionnaire.</p>
+
+        <ul class="who">
+          <li><b>Marketing and brand teams.</b> How AI systems answer questions in your category today, and what that means for where you show up.</li>
+          <li><b>Agencies.</b> What AI Discovery Intelligence looks like as a service line you can run for your clients.</li>
+          <li><b>Considering the beta.</b> What lands in your inbox each week, what it costs, and what we need from you to start.</li>
+        </ul>
+
+        <p class="aside">Prefer email? <a href="mailto:toby@brandcapsule.io">toby@brandcapsule.io</a></p>
+      </div>
+
+      <div>
+        <div class="booker">
+          <!-- Event details are deliberately hidden in the widget and written
+               on the left instead, so the page never says the same thing twice. -->
+          <div class="calendly-inline-widget"
+               data-url="https://calendly.com/toby-brandcapsule/brandcapsule-beta?hide_event_type_details=1&hide_gdpr_banner=1"></div>
+          <noscript>
+            <p style="padding:24px;font:15px/1.5 var(--sans)">
+              Booking needs JavaScript.
+              <a href="https://calendly.com/toby-brandcapsule/brandcapsule-beta">Open the calendar in a new tab</a>
+              or email <a href="mailto:toby@brandcapsule.io">toby@brandcapsule.io</a>.
+            </p>
+          </noscript>
+        </div>
+        <p class="booker-note">30 minutes &middot; video call &middot; times shown in your local time zone</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 Sherman Kent &middot; AI Discovery Intelligence</span>
+  <a href="https://app.shermankent.ai/v2/login">Log in</a>
+</footer>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body></html>
