@@ -547,3 +547,60 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   padding-left:var(--space-5);border-left:2px solid var(--line)}
 .sk-legal-caps + .sk-body,.sk-legal-caps + .sk-legal-caps{margin-top:var(--space-5)}
 .sk-legal address.sk-body{color:var(--soft)}
+
+/* ---------------------------------------------------------- snapshot --- */
+/* the request panel. a form on a site with no other forms, so the controls
+   are defined here once and inherit the same hairline-and-flat-fill rules as
+   everything else: 1px border, 2px radius, no shadow, no fill on rest */
+.sk-snap{margin-top:var(--space-6)}
+.sk-field + .sk-field{margin-top:var(--space-5)}
+.sk-field-l{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mute)}
+.sk-field-opt{text-transform:none;letter-spacing:0;font-weight:400}
+.sk-inp{display:block;width:100%;margin-top:var(--space-2);
+  font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--space-3) var(--space-4);min-height:44px}
+.sk-inp::placeholder{color:var(--mute)}
+.sk-inp:focus{outline:none;border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent)}
+.sk-inp[readonly]{background:var(--surface-2);color:var(--soft)}
+.sk-inp--bad,.sk-inp--bad:focus{border-color:var(--gap)}
+.sk-inp--bad:focus{box-shadow:inset 0 0 0 1px var(--gap)}
+.sk-inp--ok{border-color:var(--good)}
+/* progress is reported in words. the one transition on this site belongs to
+   the theme, so there is no spinner and nothing to animate */
+.sk-note{font-size:13px;line-height:1.5;margin-top:var(--space-2);color:var(--mute)}
+.sk-note--bad{color:var(--gap)}
+.sk-note--ok{color:var(--good)}
+.sk-note--run{color:var(--soft)}
+.sk-note b{font-weight:600}
+.sk-consent{font-size:12px;line-height:1.55;color:var(--mute);
+  margin-top:var(--space-5);max-width:46ch}
+.sk-after{font-size:11.5px;line-height:1.55;color:var(--mute);
+  margin-top:var(--space-3)}
+.sk-snap .sk-btn{margin-top:var(--space-5)}
+.sk-btn--full{width:100%}
+.sk-btn[disabled]{color:var(--mute);border-color:var(--line);background:none;
+  cursor:not-allowed}
+.sk-result{border-left:2px solid var(--line);padding-left:var(--space-5)}
+.sk-result--ok{border-left-color:var(--good)}
+.sk-result--hold{border-left-color:var(--gap)}
+.sk-result-k{font-size:11.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mute)}
+.sk-result-h{font-family:var(--serif);font-size:19px;font-weight:400;
+  line-height:1.3;margin-top:var(--space-2)}
+.sk-result-b{font-size:15px;line-height:1.65;color:var(--soft);
+  margin-top:var(--space-3);max-width:48ch}
+/* the standalone page: what it tells you, beside the panel */
+.sk-snap-grid{display:grid;gap:var(--space-8);margin-top:var(--space-8);
+  grid-template-columns:1fr}
+@media(min-width:861px){.sk-snap-grid{grid-template-columns:1fr 1fr;
+  gap:var(--space-9)}}
+.sk-snap-grid > *{min-width:0}
+.sk-snap-panel{border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--space-6);background:var(--surface-2)}
+.sk-snap-list{margin-top:var(--space-5)}
+.sk-snap-list li{font-size:15px;color:var(--soft);padding-block:var(--space-3);
+  border-bottom:1px solid var(--line-2)}
+.sk-snap-list li:last-child{border-bottom:none}
