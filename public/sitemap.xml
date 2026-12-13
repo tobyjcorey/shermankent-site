@@ -2,8 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://shermankent.ai/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://shermankent.ai/method</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://shermankent.ai/status</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://shermankent.ai/compare</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://shermankent.ai/pricing</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://shermankent.ai/book</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://shermankent.ai/startx</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>
