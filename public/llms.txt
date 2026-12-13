@@ -43,6 +43,7 @@ share that recommend it.
 
 ## Pricing
 
+A free AI Discovery Snapshot gives a one-time baseline on a single domain.
 The Analyst is $299 per month and
 includes the weekly briefing, the interactive Analyst, 50 derived buyer
 questions, competitive and source intelligence, prioritized recommendations and
@@ -59,8 +60,10 @@ impact tracking.
   Promptwatch, Otterly.AI and the Semrush AI Toolkit, with every competitor cell
   read from that company's own documentation and linked, and the date it was
   read.
-- [Pricing](https://shermankent.ai/pricing): the plan and common questions. A free AI
-  Discovery Snapshot is described there but is not yet open on Sherman Kent.
+- [Pricing](https://shermankent.ai/pricing): the plan and common questions.
+- [Free Snapshot](https://shermankent.ai/snapshot): a one-time baseline reading on your own
+  domain, at no cost. The site is checked, then a confirmation link is emailed,
+  and the analysis runs only once that link is clicked. One per company.
 - [Book a call](https://shermankent.ai/book): talk to Toby.
 - [Product status](https://shermankent.ai/status): every capability with its real state,
   live or planned. Capabilities marked target are not currently available.

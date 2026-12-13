@@ -33,6 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Serif+Text&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/sk.css">
+<script src="/assets/snapshot.js" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -125,6 +126,14 @@
     "Weekly remeasurement against an implementation baseline"
    ],
    "offers": [
+    {
+     "@type": "Offer",
+     "name": "AI Discovery Snapshot",
+     "price": "0",
+     "priceCurrency": "USD",
+     "url": "https://shermankent.ai/snapshot",
+     "description": "A free baseline reading on your own domain."
+    },
     {
      "@type": "Offer",
      "name": "AI Discovery Intelligence Analyst",
@@ -231,8 +240,8 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}
     <div class="wrap">
       <span class="sk-eyebrow">Pricing</span>
       <h1 class="sk-h1">Your own intelligence analyst. From $299 a month.</h1>
-      <p class="sk-lead">One plan. Monthly. See exactly what you get before you
-        decide.</p>
+      <p class="sk-lead">Start with a free Snapshot on your own domain. One
+        plan after that, monthly.</p>
 
       <div class="sk-doors" id="snapshot">
         <div class="sk-door">
@@ -246,9 +255,64 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}
             <li>The sources shaping recommendations</li>
             <li>Three prioritized opportunities</li>
           </ul>
-          <span class="sk-btn sk-btn--off" aria-disabled="true">Opening shortly</span>
-          <p class="sk-door-note">Not yet open on Sherman Kent. Book a call and
-            we will run one with you.</p>
+          
+    <div class="sk-snap" data-snapshot>
+      <div data-stage="shut">
+        <button class="sk-btn sk-btn--full" type="button" data-act="open">Get your free Snapshot</button>
+      </div>
+
+      <div data-stage="url" hidden>
+        <div class="sk-field">
+          <label class="sk-field-l" for="snap-url">Your website</label>
+          <input class="sk-inp" id="snap-url" data-f="url" type="text"
+                 inputmode="url" autocomplete="url" placeholder="yourbrand.com"
+                 aria-describedby="snap-url-note">
+          <p class="sk-note" id="snap-url-note" data-n="url">We check it
+            resolves before we ask you anything else.</p>
+        </div>
+        <button class="sk-btn sk-btn--solid sk-btn--full" type="button"
+                data-act="check" disabled>Check my site</button>
+      </div>
+
+      <div data-stage="who" hidden>
+        <div class="sk-field">
+          <label class="sk-field-l" for="snap-url-ok">Your website</label>
+          <input class="sk-inp sk-inp--ok" id="snap-url-ok" data-f="url-ok"
+                 type="text" readonly aria-describedby="snap-ok-note">
+          <p class="sk-note sk-note--ok" id="snap-ok-note" data-n="ok">Resolves.
+            <a href="#" data-act="change">Change</a></p>
+        </div>
+        <div class="sk-field">
+          <label class="sk-field-l" for="snap-email">Email</label>
+          <input class="sk-inp" id="snap-email" data-f="email" type="email"
+                 autocomplete="email" placeholder="you@company.com"
+                 aria-describedby="snap-email-note">
+          <p class="sk-note" id="snap-email-note" data-n="email">We send the
+            Snapshot here. One per address.</p>
+        </div>
+        <div class="sk-field">
+          <label class="sk-field-l" for="snap-co">Company
+            <span class="sk-field-opt">&middot; optional</span></label>
+          <input class="sk-inp" id="snap-co" data-f="company" type="text"
+                 autocomplete="organization" placeholder="Company name">
+        </div>
+        <p class="sk-consent">By continuing you agree to the processing of your
+          details under our <a href="/privacy">Privacy Policy</a>.</p>
+        <button class="sk-btn sk-btn--solid sk-btn--full" type="button"
+                data-act="go" disabled>Get my Snapshot</button>
+        <p class="sk-after">No credit card. We email a link to confirm it's
+          you, and the analysis starts when you click it.</p>
+      </div>
+
+      <div data-stage="done" hidden>
+        <div class="sk-result" data-res role="status" aria-live="polite">
+          <p class="sk-result-k" data-res="k"></p>
+          <h3 class="sk-result-h" data-res="h"></h3>
+          <p class="sk-result-b" data-res="b"></p>
+          <button class="sk-btn" type="button" data-act="again">Start over</button>
+        </div>
+      </div>
+    </div>
         </div>
         <div class="sk-door">
           <p class="sk-door-p">$299 <small>/ month</small></p>
@@ -351,7 +415,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}
           <li><a href="/compare">Compare</a></li>
           <li><a href="/status">Product status</a></li>
           <li><a href="/pricing">Pricing</a></li>
-          <li><a href="/pricing#snapshot">Free Snapshot</a></li>
+          <li><a href="/snapshot">Free Snapshot</a></li>
           <li><a href="https://app.shermankent.ai/v2/login">Customer log in</a></li>
         </ul>
       </div>
