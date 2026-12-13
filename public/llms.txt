@@ -1,24 +1,77 @@
 # Sherman Kent
 
-> Sherman Kent is an AI Discovery Intelligence Analyst. Every week it produces an Intelligence Briefing for a company, built from that company's own measured data: how AI systems describe the brand, where competitors win, what moved since last week, and what to do next. The customer can then ask the Analyst that wrote the briefing anything about it.
+> Sherman Kent is an AI Discovery Intelligence Analyst for marketing leaders. It
+> measures how AI models discover, evaluate and recommend brands, delivers a
+> weekly written intelligence briefing on a company's own measured data, provides
+> a dedicated Analyst that can be questioned about the findings, and maps each
+> recommendation to the specific buyer questions it targets so the result is
+> measured every week against a baseline.
 
-Sherman Kent is built for CMOs and digital marketing teams. It is not a dashboard. The weekly briefing is written from a census of that week's measured answers, and it opens by scoring what the previous week's briefing claimed.
+Category: AI Discovery Intelligence. Operated by BrandCapsule, Inc., Santa Cruz,
+California. Contact: toby@shermankent.ai
 
-## What the Analyst reads every week
+## What it measures
 
-- **Buyer questions, derived from the customer's own site.** A crawl becomes a model of the market: category, three to five real buyer segments, the problems solved and the proof carried. Generic questions are required never to contain the customer's own brand name, so an answer cannot be rigged by the asking. Customers can add their own questions, and those always win.
-- **The weekly intelligence report.** Nineteen reads are run over the week in code and the report is written from that census. It names its own instrument: how many answers, how many questions, which models, which comparison week.
-- **An Analyst that already knows the market.** It holds the brand, every tracked competitor, every buyer question, every source the models read, and everything it said last week. Twenty-seven tools over the customer's own data.
-- **Recommendation tracking, end to end.** Work the customer ships is tied to the exact questions it targeted, and those questions are re-measured every week on six rungs, per model and per buyer, against where they sat the day the work went live.
-- **Trends and the evidence underneath them.** Mention, recommendation and position over time, by model and by buyer. Plus every domain a model cited, ranked by how much it was actually read, with the customer's own site at its true rank.
-- **BrandGraph, the entity layer.** A product, a parent company and a rebrand resolve to one thing before any rate is counted. Competitors are adjudicated against the customer's own graph rather than matched to a list.
+Sherman Kent runs a derived set of buyer questions against GPT, Claude and
+Gemini every week and records, for each answer: which brands were named, in what
+order, and every source the model cited or fetched. Results are reported across
+four discovery bands (invisible, mentioned, recommended, chosen), per model and
+per buyer segment.
 
-## The six rungs
+Two figures use the same denominator, every answer collected for that brand's
+question set that week: the share of answers that mention the brand, and the
+share that recommend it.
 
-Every tracked question is re-measured each week on six rungs: shipped, read, mentioned, recommended, top three, number one.
+## How it differs from AI visibility monitoring
+
+- Buyer questions are derived from the company's own site, then tested for
+  whether they separate brands in the category. Questions that reveal
+  competitive gaps or untapped opportunity are retained.
+- BrandGraph resolves brands, products, parent companies and aliases into one
+  competitive model. The customer can correct it and their ruling holds.
+- BrandSource classifies the sources behind AI recommendations and holds
+  independently earned coverage apart from a brand's own content.
+- Signal scores are checked by Microsoft Research's Z3 constraint solver before
+  admission.
+- Brand mentions are extracted from the model's raw answer text, which overrides
+  the model's own structured summary, so a brand the model invented is dropped.
+- Cross-model agreement and divergence are reported per model, never averaged.
+- Each recommendation names the buyer questions it targets by identifier.
+  Completion is marked by the customer or detected automatically, and those same
+  questions are remeasured weekly against the last reading taken before the work
+  went live. Observed change is distinguished from proven causation.
+
+## Pricing
+
+The Analyst is $299 per month and
+includes the weekly briefing, the interactive Analyst, 50 derived buyer
+questions, competitive and source intelligence, prioritized recommendations and
+impact tracking.
 
 ## Pages
 
-- [Home](https://shermankent.ai/): what the Analyst does, what it reads, how the weekly briefing works
-- [Customer log in](https://app.shermankent.ai/v2/login)
-- [Book a call](https://shermankent.ai/book): 30 minutes with Toby Corey
+- [Home](https://shermankent.ai/): what the product is, the weekly briefing, the Analyst, and
+  how work is connected to results.
+- [Method](https://shermankent.ai/method): the full pipeline, from site extraction and
+  question derivation through BrandGraph, BrandSource, verification and impact
+  measurement, including the limits of what it claims.
+- [Compare](https://shermankent.ai/compare): Sherman Kent against Profound, Peec AI,
+  Promptwatch, Otterly.AI and the Semrush AI Toolkit, with every competitor cell
+  read from that company's own documentation and linked, and the date it was
+  read.
+- [Pricing](https://shermankent.ai/pricing): the plan and common questions. A free AI
+  Discovery Snapshot is described there but is not yet open on Sherman Kent.
+- [Book a call](https://shermankent.ai/book): talk to Toby.
+- [Product status](https://shermankent.ai/status): every capability with its real state,
+  live or planned. Capabilities marked target are not currently available.
+
+## Standing rules
+
+- A report is never produced unless all three models are fresh for that week.
+- A figure that cannot be traced to the reader that produced it does not appear.
+- A missing figure renders as NO DATA with its reason, never as a zero or a dash.
+  A measured zero is a finding and renders as a number.
+- Each briefing opens by scoring what the previous briefing asserted.
+- The product does not claim that a shipped action caused a measured change.
+
+No intelligence without evidence. No action without measurement.

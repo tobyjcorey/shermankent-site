@@ -1,0 +1,516 @@
+/* ============================================================================
+   Sherman Kent — site design system
+   Built against Full Build Spec v5.30, Design System tab.
+
+   Everything here is a token. No colour literal appears outside :root and the
+   two theme blocks. No elevation, no shadow, no blur, no glass: flat fills and
+   1px hairlines only. Every corner is 2px. Every margin, padding and gap is a
+   step on the 4px scale.
+
+   Contrast, computed against each mode's own ground (WCAG relative luminance),
+   not estimated. Light ground #FCFBF9 — ink 18.5:1, charcoal 10.2:1,
+   soft 6.5:1, mute 4.7:1, accent 9.4:1, rule 5.4:1. Dark ground #0F0F0E —
+   ink 18.5:1, charcoal 8.7:1, soft 7.7:1, mute 5.5:1, accent 5.8:1, rule 5.0:1.
+   Every text token clears AA against its own ground in both modes.
+   ========================================================================= */
+
+:root{
+  /* brand layer, fixed — paper, ink, charcoal, vermilion */
+  --paper:#FCFBF9;
+  --ink:#0F0F0E;
+  --charcoal:#413F3B;
+  --soft:#5F5B55;
+  --mute:#75706A;
+  --line:#E2DED6;
+  --line-2:#EFECE6;
+  --surface-2:#F4F1EC;
+
+  /* vermilion is the RULE. a brand colour, never interactive, never a chart mark */
+  --rule:#BC3A1B;
+
+  /* four roles. accent = you can click it, or it is a state you set, or in a
+     comparison view it is the row that is you */
+  --accent:#3730A9;        --accent-soft:#EEECFA;
+  --good:#16624F;          --good-soft:#E3F1EE;
+  --gap:#9A3E12;           --gap-soft:#FBEDE4;
+
+  /* sequential band ramp — chart marks only, never chrome */
+  --band-1:#E3F1EE; --band-2:#9DC0B8; --band-3:#5A9183; --band-4:#16624F;
+  --band-1-fg:#0F0F0E; --band-2-fg:#0F0F0E; --band-3-fg:#0F0F0E; --band-4-fg:#FCFBF9;
+
+  /* three families. the serif splits by optical size */
+  --serif-display:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --serif:"DM Serif Text",Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+
+  /* 4px base. a value not on this scale is a bug, not a judgement call */
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:40px; --space-8:56px; --space-9:80px;
+
+  --radius:2px;
+  --col:900px;
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F0F0E; --ink:#FCFBF9; --charcoal:#B3AEA6; --soft:#A8A39B; --mute:#8E8981;
+    --line:#2B2926; --line-2:#201F1D; --surface-2:#1A1917;
+    --rule:#E0522F;
+    --accent:#8C7DF0; --accent-soft:#211D42;
+    --good:#6FC7AE;   --good-soft:#12241F;
+    --gap:#E8A87C;    --gap-soft:#2E1B10;
+    --band-1:#12241F; --band-2:#325B50; --band-3:#50917F; --band-4:#6FC7AE;
+    --band-1-fg:#FCFBF9; --band-2-fg:#FCFBF9; --band-3-fg:#0F0F0E; --band-4-fg:#0F0F0E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F0F0E; --ink:#FCFBF9; --charcoal:#B3AEA6; --soft:#A8A39B; --mute:#8E8981;
+  --line:#2B2926; --line-2:#201F1D; --surface-2:#1A1917;
+  --rule:#E0522F;
+  --accent:#8C7DF0; --accent-soft:#211D42;
+  --good:#6FC7AE;   --good-soft:#12241F;
+  --gap:#E8A87C;    --gap-soft:#2E1B10;
+  --band-1:#12241F; --band-2:#325B50; --band-3:#50917F; --band-4:#6FC7AE;
+  --band-1-fg:#FCFBF9; --band-2-fg:#FCFBF9; --band-3-fg:#0F0F0E; --band-4-fg:#0F0F0E;
+  color-scheme:dark;
+}
+
+/* ---------------------------------------------------------------- base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--space-9)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background .15s ease,color .15s ease;
+}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+svg{width:100%;height:auto}
+a{color:var(--accent);text-decoration:none;text-underline-offset:2px}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;
+  border-radius:var(--radius)}
+.num{font-variant-numeric:tabular-nums}
+
+/* one column at every width. fluid below 900, then centred.
+   gutters 16 / 24 / 40 by breakpoint, each clearing a side system bar. */
+.wrap{
+  max-width:var(--col);margin-inline:auto;
+  padding-left:max(var(--space-4),env(safe-area-inset-left,0px));
+  padding-right:max(var(--space-4),env(safe-area-inset-right,0px));
+}
+@media (min-width:641px){ .wrap{
+  padding-left:max(var(--space-5),env(safe-area-inset-left,0px));
+  padding-right:max(var(--space-5),env(safe-area-inset-right,0px)); } }
+@media (min-width:1025px){ .wrap{
+  padding-left:max(var(--space-7),env(safe-area-inset-left,0px));
+  padding-right:max(var(--space-7),env(safe-area-inset-right,0px)); } }
+
+/* ----------------------------------------------------------------- nav --- */
+/* the nav is chrome, not a moment: the wordmark asset, the tabs, the toggle.
+   the mark does not appear here. it appears where the brand is the subject. */
+.sk-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:21;background:var(--paper)}
+.sk-nav .wrap{display:flex;align-items:center;gap:var(--space-5);
+  min-height:56px;padding-block:var(--space-3);flex-wrap:wrap}
+/* the wordmark and the lockup ship as alpha masks and are painted with --ink, so
+   they invert with the theme from one asset and can never drift from the palette.
+   the vermilion rule is drawn rather than baked, because it is a token. */
+.sk-wordmark{display:block;flex:none;width:155px;height:18px;background:var(--ink);
+  -webkit-mask:url("wordmark.png") left center/contain no-repeat;
+          mask:url("wordmark.png") left center/contain no-repeat}
+.sk-tabs{margin-left:auto;display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap}
+.sk-tab{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute);padding-block:var(--space-2);border-bottom:2px solid transparent;
+  min-height:28px;display:inline-flex;align-items:center}
+.sk-tab:hover{color:var(--ink);text-decoration:none}
+.sk-tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+/* log in leaves the site, so it is set apart from the section tabs by a hairline
+   rather than by a different weight or colour */
+.sk-tab--out{padding-left:var(--space-5);border-left:1px solid var(--line);
+  border-bottom-color:transparent;color:var(--accent)}
+.sk-tab--out:hover{color:var(--accent);text-decoration:underline}
+.sk-theme{background:none;border:1px solid var(--line);color:var(--soft);cursor:pointer;
+  font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:var(--space-2) var(--space-3);border-radius:var(--radius)}
+.sk-theme:hover{color:var(--ink);border-color:var(--mute)}
+
+/* -------------------------------------------------------------- blocks --- */
+.sk-sec{padding-block:var(--space-9);border-top:1px solid var(--line)}
+.sk-sec--first{border-top:none}
+.sk-band{background:var(--surface-2);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.sk-band + .sk-band{border-top:none}
+.sk-band .sk-sec{border-top:none}
+
+.sk-eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--rule);display:block}
+.sk-h1{font-family:var(--serif-display);font-weight:400;font-size:38px;line-height:1.08;
+  letter-spacing:-.01em;text-wrap:balance;max-width:19ch}
+.sk-h2{font-family:var(--serif-display);font-weight:400;font-size:32px;line-height:1.12;
+  letter-spacing:-.01em;text-wrap:balance;max-width:21ch;margin-top:var(--space-4)}
+.sk-h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;
+  text-wrap:balance;max-width:28ch}
+.sk-h4{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute)}
+.sk-lead{font-size:16px;line-height:1.65;color:var(--soft);max-width:62ch;
+  margin-top:var(--space-5)}
+.sk-body{font-size:16px;line-height:1.7;color:var(--soft);max-width:65ch}
+.sk-body + .sk-body{margin-top:var(--space-4)}
+.sk-body strong{color:var(--ink);font-weight:600}
+.sk-cap{font-size:11.5px;line-height:1.55;color:var(--mute);max-width:78ch;
+  margin-top:var(--space-4)}
+.sk-rule{border:0;border-top:2px solid var(--rule);width:48px;margin:0}
+
+/* the doctrine. the one place the serif display runs at full size over two lines */
+.sk-doctrine{font-family:var(--serif-display);font-weight:400;font-size:32px;line-height:1.18;
+  letter-spacing:-.01em;max-width:21ch;padding-top:var(--space-5);border-top:2px solid var(--rule)}
+.sk-doctrine span{color:var(--rule)}
+
+/* ---------------------------------------------------------------- hero --- */
+/* the one declared display step above the spec's 38px headline. the hero is a
+   declared display role; nothing else on the site exceeds 38px. */
+/* the mark appears where the brand introduces itself. in the chrome it would
+   ride every scroll of every page; here it reads as a masthead seal, once. */
+.sk-mark{display:block;width:76px;aspect-ratio:500/600;background:var(--ink);
+  -webkit-mask:url("mark.png") left top/contain no-repeat;
+          mask:url("mark.png") left top/contain no-repeat;
+  margin-bottom:var(--space-6)}
+@media (min-width:641px){.sk-mark{width:92px}}
+.sk-hero{border-top:none;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.sk-hero .wrap{padding-top:calc(env(safe-area-inset-top,0px) + var(--space-9));
+  padding-bottom:var(--space-8)}
+.sk-hero h1{font-family:var(--serif-display);font-weight:400;font-size:34px;line-height:1.04;
+  letter-spacing:-.018em;max-width:16ch;text-wrap:balance}
+.sk-hero h1 span{color:var(--rule)}
+@media (min-width:641px){ .sk-hero h1{font-size:44px} }
+@media (min-width:1025px){ .sk-hero h1{font-size:52px} }
+.sk-claim{margin-top:var(--space-7);padding-top:var(--space-5);border-top:2px solid var(--rule);
+  font-family:var(--serif-display);font-weight:400;font-size:24px;line-height:1.24;
+  letter-spacing:-.01em;max-width:26ch}
+@media (min-width:641px){ .sk-claim{font-size:32px} }
+.sk-sub{margin-top:var(--space-5);max-width:56ch;font-size:16px;line-height:1.65;
+  color:var(--soft)}
+.sk-cta{margin-top:var(--space-7);display:flex;gap:var(--space-3);flex-wrap:wrap}
+.sk-for{margin-top:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--line);
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute)}
+
+/* -------------------------------------------------------------- button --- */
+.sk-btn{display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 var(--space-5);border-radius:var(--radius);
+  border:1px solid var(--accent);background:transparent;color:var(--accent);
+  font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;line-height:1}
+.sk-btn:hover{background:var(--accent);color:var(--paper);text-decoration:none}
+.sk-btn--off{color:var(--mute);border-color:var(--line);background:none;
+  cursor:default;pointer-events:none}
+.sk-door-note{margin-top:var(--space-3);font-size:13px;line-height:1.5;color:var(--mute)}
+.sk-btn--solid{background:var(--accent);color:var(--paper)}
+.sk-btn--solid:hover{opacity:.9;background:var(--accent);color:var(--paper)}
+
+/* ---------------------------------------------------------------- stat --- */
+/* label, serif tabular number, optional denominator. the denominator is part of
+   the figure and is never omitted. */
+.sk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  border-top:1px solid var(--line);margin-top:var(--space-6)}
+.sk-stat{padding:var(--space-6) var(--space-5) var(--space-6) 0;border-right:1px solid var(--line)}
+.sk-stat:last-child{border-right:none}
+.sk-stat b{display:block;font-family:var(--serif-display);font-weight:400;font-size:32px;
+  line-height:1;font-variant-numeric:tabular-nums}
+.sk-stat span{display:block;margin-top:var(--space-3);font-size:14px;line-height:1.45;
+  color:var(--soft);max-width:26ch}
+
+/* --------------------------------------------------------------- table --- */
+.sk-tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  margin-top:var(--space-6)}
+.sk-table{border-collapse:collapse;width:100%;font-size:14px;
+  font-variant-numeric:tabular-nums;min-width:560px}
+.sk-table th{background:var(--surface-2);text-align:left;font-weight:600;font-size:11.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--mute);
+  padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line);white-space:nowrap}
+.sk-table td{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line-2);
+  vertical-align:top;line-height:1.5;color:var(--soft)}
+.sk-table tbody tr:last-child td{border-bottom:0}
+.sk-table td:first-child{color:var(--ink)}
+.sk-table tbody th[scope="row"]{background:transparent;text-transform:none;
+  letter-spacing:0;font-size:14px;font-weight:400;color:var(--ink);text-align:left;
+  white-space:normal;padding:var(--space-3) var(--space-4);
+  border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.5}
+
+/* ----------------------------------------------------------------- tag --- */
+/* neutral by default. wears gap or good only under the threshold rule:
+   a role is worn where it is actionable, never where it is merely true. */
+.sk-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;padding:var(--space-1) var(--space-2);
+  border:1px solid var(--line);border-radius:var(--radius);color:var(--mute);
+  white-space:nowrap}
+.sk-tag--good{color:var(--good);border-color:var(--good);background:var(--good-soft)}
+.sk-tag--gap{color:var(--gap);border-color:var(--gap);background:var(--gap-soft)}
+/* a role tag and the date it is expected: two facts, so the date stays neutral */
+.sk-tags{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+
+/* ------------------------------------------------------------- compare --- */
+/* no checkmark grid. every cell is a word, so the table reads the same to a
+   person, a screen reader and a crawler. our own column is marked with the
+   accent, which is what accent means in a comparison. */
+/* a comparison table is data, not prose, so it is allowed past the reading
+   column. it stays centred on the viewport and collapses back to the column
+   exactly when the viewport can no longer give it more. */
+.sk-tw--bleed{
+  width:min(1160px, calc(100vw - 2 * var(--space-7)));
+  margin-inline:calc(50% - min(580px, calc(50vw - var(--space-7))));
+}
+@media (max-width:1024px){
+  .sk-tw--bleed{width:auto;margin-inline:0}
+}
+.sk-table--wide{min-width:820px}
+.sk-table--wide th[scope="row"]{color:var(--ink);font-weight:600;text-align:left;
+  padding:var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom:1px solid var(--line-2);vertical-align:top;white-space:nowrap}
+.sk-table--matrix{min-width:860px}
+.sk-table--matrix th[scope="row"]{color:var(--ink);font-weight:400;text-align:left;
+  padding:var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom:1px solid var(--line-2);vertical-align:top;
+  min-width:250px;max-width:340px;white-space:normal}
+.sk-table--matrix td,.sk-table--matrix thead th{white-space:nowrap;
+  padding-inline:var(--space-3)}
+/* fixed layout so a long implementation detail wraps inside its cell instead
+   of widening the table past the box */
+.sk-table--matrix{min-width:0;table-layout:fixed;width:100%}
+.sk-table--matrix thead th:not(:first-child),
+.sk-table--matrix tbody td{width:12.5%}
+.sk-table--matrix thead th:first-child{width:25%}
+.sk-table--matrix td{white-space:normal}
+.sk-table--matrix td{vertical-align:top}
+.sk-table--matrix td em{display:block;font-style:normal;font-size:11.5px;
+  line-height:1.4;color:var(--mute);margin-top:3px;white-space:normal;font-weight:400}
+.sk-table--matrix td.sk-us em{color:var(--soft)}
+.sk-table .sk-us{color:var(--accent);font-weight:600}
+.sk-table th.sk-us{color:var(--accent);background:var(--accent-soft)}
+.sk-row--us th[scope="row"],.sk-row--us td{background:var(--accent-soft)}
+.sk-row--us th[scope="row"]{color:var(--accent)}
+.sk-keybox{margin-top:var(--space-7);padding-top:var(--space-5);
+  border-top:1px solid var(--line)}
+.sk-key{margin:var(--space-4) 0 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  gap:var(--space-2) var(--space-5)}
+.sk-key dt{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);padding-top:3px}
+.sk-key dd{margin:0;font-size:14px;line-height:1.6;color:var(--soft);max-width:60ch}
+.sk-sources{margin-top:var(--space-5);border-top:1px solid var(--line)}
+.sk-sources li{padding-block:var(--space-3);border-bottom:1px solid var(--line-2);
+  font-size:14px;color:var(--mute)}
+.sk-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  white-space:nowrap}
+
+/* -------------------------------------------------------------- figure --- */
+.sk-fig{margin-top:var(--space-8)}
+.sk-fig figcaption{font-size:11.5px;line-height:1.55;color:var(--mute);max-width:78ch;
+  margin-top:var(--space-4)}
+
+/* --------------------------------------------------------- the briefing --- */
+.sk-doc{margin-top:var(--space-7);border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--paper)}
+.sk-doc-head{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:baseline;
+  padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--line);
+  background:var(--surface-2)}
+.sk-doc-head b{font-family:var(--serif);font-weight:400;font-size:21px}
+.sk-doc-head span{font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--mute)}
+.sk-doc-head span:last-child{margin-left:auto}
+.sk-doc-body{padding:var(--space-6) var(--space-5)}
+.sk-doc-body p{font-family:var(--serif);font-size:18px;line-height:1.6;max-width:62ch}
+.sk-doc-body p + p{margin-top:var(--space-4)}
+.sk-hl{border-bottom:2px solid var(--rule);padding-bottom:1px}
+.sk-prio{margin-top:var(--space-6);border-left:2px solid var(--accent);
+  padding-left:var(--space-4)}
+.sk-prio b{display:block;font-family:var(--sans);font-size:11.5px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-2)}
+
+/* ---------------------------------------------------------- transcript --- */
+.sk-thread{margin-top:var(--space-7);border-bottom:1px solid var(--line)}
+.sk-turn{border-top:1px solid var(--line);padding-block:var(--space-6);
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-5)}
+.sk-who{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute);padding-top:var(--space-1)}
+.sk-turn--a .sk-who{color:var(--accent)}
+.sk-q{font-family:var(--serif);font-size:18px;line-height:1.55;max-width:58ch}
+.sk-a p{font-size:16px;line-height:1.7;color:var(--soft);max-width:62ch}
+.sk-a p + p{margin-top:var(--space-3)}
+.sk-a strong{color:var(--ink);font-weight:600}
+.sk-decline{border-left:2px solid var(--gap);padding-left:var(--space-4)}
+
+/* -------------------------------------------------------------- pillar --- */
+.sk-pillars{margin-top:var(--space-7);display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line)}
+/* four pillars break to 2x2, never 3+1 */
+.sk-pillars--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){
+  .sk-pillars--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sk-pillars--four .sk-pillar:nth-child(2n){border-right:none}
+  .sk-pillars--four .sk-pillar:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+.sk-pillar{padding:var(--space-6) var(--space-5) var(--space-6) 0;
+  border-right:1px solid var(--line)}
+.sk-pillar:last-child{border-right:none}
+.sk-pillar i{font-style:normal;font-family:var(--serif);font-size:18px;color:var(--rule);
+  display:block;font-variant-numeric:tabular-nums}
+.sk-pillar h3{margin-top:var(--space-3);font-size:16px;font-weight:600;line-height:1.35}
+.sk-pillar p{margin-top:var(--space-2);font-size:14px;line-height:1.6;color:var(--soft)}
+
+/* ------------------------------------------------------------ capsules --- */
+.sk-cap-block{margin-top:var(--space-8);padding-top:var(--space-6);
+  border-top:1px solid var(--line)}
+.sk-cap-block h3{font-family:var(--serif-display);font-weight:400;font-size:32px;
+  line-height:1.14;letter-spacing:-.01em;max-width:22ch;text-wrap:balance}
+.sk-cap-block h3 span{color:var(--rule)}
+.sk-cap-block .sk-body{margin-top:var(--space-5)}
+
+/* ---------------------------------------------------------------- door --- */
+.sk-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  border-top:1px solid var(--line);margin-top:var(--space-7)}
+.sk-door{padding:var(--space-7) var(--space-6) var(--space-7) 0;
+  border-right:1px solid var(--line)}
+.sk-door:last-child{border-right:none;padding-left:var(--space-6)}
+.sk-door-p{font-family:var(--serif-display);font-weight:400;font-size:32px;line-height:1;
+  font-variant-numeric:tabular-nums}
+.sk-door-p small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--mute)}
+.sk-door h3,.sk-door-h{margin-top:var(--space-3);font-size:16px;font-weight:600;
+  line-height:1.35;font-family:var(--sans)}
+.sk-door > p{margin-top:var(--space-2);font-size:14px;line-height:1.6;color:var(--soft);
+  max-width:40ch}
+.sk-door ul{margin-top:var(--space-5)}
+.sk-door li{font-size:14px;color:var(--soft);padding-block:var(--space-3);
+  border-bottom:1px solid var(--line-2)}
+.sk-door li:last-child{border-bottom:none}
+.sk-door .sk-btn{margin-top:var(--space-6)}
+
+/* ------------------------------------------------------------- no data --- */
+/* the one dashed border in the system. never a zero, never a dash. */
+.sk-nodata{display:inline-flex;align-items:center;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:var(--space-2) var(--space-3);
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soft)}
+
+/* -------------------------------------------------------------- footer --- */
+.sk-foot{border-top:1px solid var(--line);background:var(--surface-2)}
+.sk-foot .wrap{padding-block:var(--space-9)}
+.sk-lockup{display:block;width:260px;max-width:100%}
+.sk-lockup .sk-lk{display:block;width:100%;aspect-ratio:1000/568;background:var(--ink);
+  -webkit-mask:url("lockup.png") center/contain no-repeat;
+          mask:url("lockup.png") center/contain no-repeat}
+.sk-lockup .sk-lk-rule{display:block;width:17%;height:2px;background:var(--rule);
+  margin:var(--space-4) auto 0}
+.sk-fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));
+  gap:var(--space-8) var(--space-6)}
+.sk-fcol h4{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute);margin-bottom:var(--space-4)}
+.sk-fcol li{padding-block:var(--space-2)}
+.sk-fcol a{font-size:14px;color:var(--ink)}
+.sk-fcol a:hover{color:var(--accent)}
+.sk-fbrand p{margin-top:var(--space-5);font-size:14px;line-height:1.6;color:var(--soft);
+  max-width:34ch}
+.sk-fbrand .sk-prov{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:14px}
+.sk-fbrand address{margin-top:var(--space-5);font-style:normal;font-size:14px;line-height:1.6;
+  color:var(--mute)}
+.sk-fbase{margin-top:var(--space-8);padding-top:var(--space-5);border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);align-items:baseline;
+  font-size:11.5px;line-height:1.6;color:var(--mute)}
+.sk-fbase p{max-width:66ch}
+.sk-fbase .sk-fbase-r{margin-left:auto;display:flex;gap:var(--space-5);flex-wrap:wrap}
+
+/* --------------------------------------------------------- breakpoints --- */
+@media (max-width:900px){
+  .sk-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .sk-sec{padding-block:var(--space-8)}
+  /* a dense figure scrolls inside its own container rather than shrinking its
+     type to illegibility or pushing the page sideways */
+  .sk-fig,.sk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sk-fig > svg,.sk-scroll > svg{min-width:660px}
+  .sk-fig figcaption{min-width:0}
+  .sk-stat,.sk-pillar{border-right:none;border-bottom:1px solid var(--line);padding-right:0}
+  .sk-stat:last-child,.sk-pillar:last-child{border-bottom:none}
+  .sk-door{border-right:none;border-bottom:1px solid var(--line);padding-left:0!important;
+    padding-right:0}
+  .sk-door:last-child{border-bottom:none}
+}
+@media (max-width:640px){
+  .sk-key{grid-template-columns:1fr;gap:var(--space-1) 0}
+  .sk-key dd{margin-bottom:var(--space-3)}
+}
+@media (max-width:560px){
+  .sk-turn{grid-template-columns:1fr;gap:var(--space-2)}
+  .sk-fgrid{grid-template-columns:1fr}
+  .sk-h1,.sk-h2,.sk-doctrine,.sk-cap-block h3{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ----------------------------------------------------------------- print ---
+   a PDF is always on paper, so the light palette is forced regardless of the
+   viewer's theme, the sticky nav stops repeating, and nothing a reader needs
+   whole is allowed to break across a sheet. */
+@page{size:Letter portrait;margin:14mm}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --paper:#FCFBF9; --ink:#0F0F0E; --charcoal:#413F3B; --soft:#5F5B55; --mute:#75706A;
+    --line:#E2DED6; --line-2:#EFECE6; --surface-2:#F4F1EC;
+    --rule:#BC3A1B; --accent:#3730A9; --accent-soft:#EEECFA;
+    --good:#16624F; --good-soft:#E3F1EE; --gap:#9A3E12; --gap-soft:#FBEDE4;
+    --band-1:#E3F1EE; --band-2:#9DC0B8; --band-3:#5A9183; --band-4:#16624F;
+    --band-1-fg:#0F0F0E; --band-2-fg:#0F0F0E; --band-3-fg:#0F0F0E; --band-4-fg:#FCFBF9;
+    color-scheme:light;
+  }
+  body{font-size:11pt}
+  body::before{display:none}
+  .sk-nav{position:static}
+  /* a PDF does not navigate, so the nav reduces to the wordmark */
+  .sk-tabs{display:none}
+  .sk-nav .wrap{min-height:0;padding-block:var(--space-2)}
+  .wrap{max-width:100%;padding-inline:0}
+  .sk-sec{padding-block:var(--space-7)}
+  .sk-hero .wrap{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+  .sk-hero h1{font-size:34pt}
+  .sk-fig,.sk-doc,.sk-tw,.sk-turn,.sk-stat,.sk-pillar,.sk-door,.sk-cap-block,
+  .sk-thread,.sk-pillars{break-inside:avoid;page-break-inside:avoid}
+  .sk-pillars--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sk-pillars--four .sk-pillar:nth-child(2n){border-right:none}
+  .sk-pillars--four .sk-pillar:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sk-table--matrix th[scope="row"]{width:30%}
+  .sk-h2,.sk-h3,.sk-doctrine,.sk-eyebrow,.sk-h1,.sk-hero h1,.sk-claim,.sk-cap-block h3{
+    break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+  .sk-body,.sk-lead,.sk-cap{orphans:2;widows:2}
+  /* four stat columns do not fit a Letter measure */
+  .sk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sk-stat{padding-right:var(--space-5)}
+  .sk-stat:nth-child(2n){border-right:none}
+  .sk-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sk-fig > svg,.sk-scroll > svg{min-width:0;width:100%}
+  /* a comparison table has to fit the sheet: drop the bleed, drop the floors,
+     let every cell wrap, and step the type down one size. */
+  .sk-tw,.sk-tw--bleed{width:auto;margin-inline:0;overflow:visible;border-radius:0}
+  .sk-table,.sk-table--wide,.sk-table--matrix{min-width:0;width:100%;
+    table-layout:fixed;font-size:8pt}
+  .sk-table--matrix th[scope="row"]{min-width:0;max-width:none;width:27%;
+    white-space:normal;padding:4px 8px 4px 0;text-transform:none;
+    letter-spacing:0;font-size:8.5pt;color:var(--ink)}
+  .sk-table--wide th[scope="row"]{white-space:normal;padding:4px 8px 4px 0;
+    text-transform:none;letter-spacing:0;font-size:8.5pt}
+  .sk-table--wide{table-layout:auto}
+  /* wrap between words only. a broken word in a capability label is worse
+     than a short line. */
+  .sk-table th,.sk-table td{white-space:normal!important;overflow-wrap:normal;
+    word-break:normal;hyphens:none;padding:4px 6px;line-height:1.35}
+  .sk-table thead th{font-size:6.5pt;letter-spacing:.03em;padding:5px 6px}
+  .sk-foot{break-before:page;page-break-before:always}
+  a{color:var(--ink)}
+}

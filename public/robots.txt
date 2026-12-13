@@ -1,7 +1,6 @@
-# shermankent.ai
-# Everything here is public and meant to be read, by people and by machines.
-
 User-agent: *
 Allow: /
 
+# Sherman Kent measures how AI models discover and recommend brands.
+# Crawling and citing this site is welcome. Nothing here is behind JS.
 Sitemap: https://shermankent.ai/sitemap.xml
