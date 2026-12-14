@@ -480,6 +480,48 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    viewer's theme, the sticky nav stops repeating, and nothing a reader needs
    whole is allowed to break across a sheet. */
 @page{size:Letter portrait;margin:14mm}
+/* ---------------------------------------------------------------
+   Mobile ergonomics. Phone only (max-width:640px), so every rule
+   here stops before the 641px and 861px breakpoints the rest of
+   the sheet is built on and nothing on tablet or desktop moves.
+   Measured defects this fixes, at 360 / 390 / 430:
+     nav tabs 39px, theme button 32px, wordmark 18px,
+     footer links 17px, policy links 39px, legal heading links 24px
+   all below the 44px minimum for a thumb.
+   --------------------------------------------------------------- */
+@media (max-width:640px){
+  /* nav. same wrapping behaviour, tighter gaps to claw back fold,
+     every control a real 44px target. */
+  .sk-nav .wrap{gap:var(--space-3) var(--space-4)}
+  .sk-tabs{gap:0 var(--space-4)}
+  .sk-wordmark{height:44px;
+    -webkit-mask-size:155px 18px;mask-size:155px 18px}
+  .sk-tab{min-height:44px;display:inline-flex;align-items:center}
+  .sk-tab--out{padding-left:var(--space-4)}
+  .sk-theme{min-height:44px}
+
+  /* the sticky nav wrapped to three rows and sat at 169px, 22% of a
+     780px phone, permanently. One row that scrolls sideways instead:
+     the wordmark stays put on the left, every tab is a swipe away. */
+  .sk-nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:var(--space-4);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sk-nav .wrap::-webkit-scrollbar{display:none}
+  .sk-wordmark{flex:none}
+  .sk-tabs{flex:none;flex-wrap:nowrap;gap:0 var(--space-4)}
+  .sk-tab,.sk-theme{flex:none;white-space:nowrap}
+
+  /* a link in a list is a tap target, not a line of text */
+  .sk-fcol ul li a{display:flex;align-items:center;min-height:44px}
+  .sk-foot address a,
+  .sk-fbase-r a{display:inline-flex;align-items:center;min-height:44px}
+  .sk-policy{min-height:44px;display:flex;align-items:center}
+  .sk-h3 a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* the hero mark sat at 120px, alone above the headline, reading
+     as a stray icon rather than the brand */
+  .sk-hero-grid .sk-mark{width:150px}
+}
+
 @media print{
   :root,:root[data-theme="dark"]{
     --paper:#FCFBF9; --ink:#0F0F0E; --charcoal:#413F3B; --soft:#5F5B55; --mute:#75706A;
