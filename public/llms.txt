@@ -45,9 +45,9 @@ share that recommend it.
 
 A free AI Discovery Snapshot gives a one-time baseline on a single domain.
 The Analyst is $299 per month and
-includes the weekly briefing, the interactive Analyst, 50 derived buyer
-questions, competitive and source intelligence, prioritized recommendations and
-impact tracking.
+includes the weekly briefing, the interactive Analyst, market and buyer
+modeling, 50 buying questions, competitive and source intelligence, prioritized
+recommendations and impact tracking.
 
 ## Pages
 
