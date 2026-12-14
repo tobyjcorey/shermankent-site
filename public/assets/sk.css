@@ -489,6 +489,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
      footer links 17px, policy links 39px, legal heading links 24px
    all below the 44px minimum for a thumb.
    --------------------------------------------------------------- */
+/* The Calendly booker. Their free plan ignores colour parameters, so the
+   widget cannot be repainted to match. It sits in a deliberate white frame
+   with the system hairline and radius instead of half-matching, in both
+   themes, which is what the hand-built page did for the same reason. */
+.sk-booker{background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;margin-top:var(--space-5)}
+.sk-booker .calendly-inline-widget{min-width:280px;height:760px;display:block}
+
 @media (max-width:640px){
   /* nav. same wrapping behaviour, tighter gaps to claw back fold,
      every control a real 44px target. */
@@ -516,6 +524,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .sk-fbase-r a{display:inline-flex;align-items:center;min-height:44px}
   .sk-policy{min-height:44px;display:flex;align-items:center}
   .sk-h3 a{display:inline-flex;align-items:center;min-height:44px}
+
+  .sk-booker .calendly-inline-widget{height:1000px}
 
   /* the hero mark sat at 120px, alone above the headline, reading
      as a stray icon rather than the brand */
