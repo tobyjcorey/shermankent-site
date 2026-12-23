@@ -41,6 +41,27 @@ share that recommend it.
   questions are remeasured weekly against the last reading taken before the work
   went live. Observed change is distinguished from proven causation.
 
+## How the measurement is taken
+
+Every question is asked twice per model. The first pass is asked cold, with no
+mention of the customer's brand, in the short form a buyer would type. A
+heavier first call was measured to poison the models' own search queries and
+suppress brand mentions by roughly 22% against the same question asked in the
+consumer interface, which is why the first pass carries no schema. The second
+pass reads the answer, the search queries the model ran and the pages it
+fetched, then asks the model to account for its own ranking and what would
+change its mind.
+
+Four mechanisms stand between a model's answer and a figure on a page. One
+decides how the question is asked. Three decide what the answer is allowed to
+say: a constraint solver admits each signal score, brands are extracted from
+the raw answer text rather than the model's own summary, and the three models
+are reported separately and never averaged.
+
+A customer can classify a source themselves, and that ruling holds against
+their own source list from the next run, the same way a brand graph ruling
+does.
+
 ## Pricing
 
 A free AI Discovery Snapshot gives a one-time baseline on a single domain.
