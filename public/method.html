@@ -427,9 +427,14 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}
         <span class="sk-eyebrow">Stage 03</span>
         <h2 class="sk-h2">Run the set across the models, every week.</h2>
         <p class="sk-body" style="margin-top:var(--space-5)">The same question set
-          runs against GPT, Claude and Gemini on the same schedule. We record the
-          full answer, the brands named, the order they appear in, and every source
-          the model cited or fetched.</p>
+          runs against GPT, Claude and Gemini on the same schedule, in two passes.
+          The first pass asks each question cold, with no mention of your brand,
+          the way a buyer would actually type it. The second pass interrogates the
+          answer: we read the model&#8217;s own search queries and the pages it
+          fetched, and we ask the model to account for its own ranking and what
+          would change its mind.</p>
+        <p class="sk-body">We record the full answer, the brands named, the order
+          they appear in, and every source the model cited or fetched.</p>
         <p class="sk-body">Nothing is sampled down. A report is never run unless all
           three models are fresh for that week, and a prior week&#8217;s model is
           never averaged into the current number.</p>
@@ -562,6 +567,11 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}
           a page that was <strong>retrieved</strong>, and a page a model actually
           <strong>read</strong>. They are not the same thing, and the difference
           changes what you should do about it.</p>
+        <p class="sk-body">Sources can be classified by you. A publisher the system
+          read as independent coverage that you know is a competitor&#8217;s
+          placement, or a directory you count as a review, is a ruling you make
+          against your own source list and takes effect from the next run, the
+          same way a brand graph ruling does.</p>
 
         <figure class="sk-fig sk-fig--responsive" role="img"
                   aria-label="Cited domains ranked by how much they were read, classified by source type with owned content held separate, and mapped to the five signals they corroborate.">
@@ -846,7 +856,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}
         <ul>
           <li><a href="/book">Book a call</a></li>
           <li><a href="mailto:toby@shermankent.ai">Contact</a></li>
-          <li><a href="https://www.linkedin.com/company/brandcapsule">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/company/shermankent/">LinkedIn</a></li>
         </ul>
       </div>
 
