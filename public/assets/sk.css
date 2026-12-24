@@ -437,7 +437,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sk-fcol a:hover{color:var(--accent)}
 .sk-fbrand p{margin-top:var(--space-5);font-size:14px;line-height:1.6;color:var(--soft);
   max-width:34ch}
-.sk-fbrand .sk-prov{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:14px}
 .sk-fbrand address{margin-top:var(--space-5);font-style:normal;font-size:14px;line-height:1.6;
   color:var(--mute)}
 .sk-fbase{margin-top:var(--space-8);padding-top:var(--space-5);border-top:1px solid var(--line);
@@ -693,3 +692,50 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sk-snap-list li{font-size:15px;color:var(--soft);padding-block:var(--space-3);
   border-bottom:1px solid var(--line-2)}
 .sk-snap-list li:last-child{border-bottom:none}
+
+/* ---------------------------------------------------------------- about --- */
+/* the founder page. ruled, never boxed: the portrait sits on the ground with a
+   vermilion rule under it, the record is hairline rows, and the only fill on
+   the page is the band. five components, no new colour, no new step. */
+.sk-bio{display:grid;grid-template-columns:1fr 280px;gap:var(--space-8);
+  align-items:start;margin-top:var(--space-7)}
+.sk-bio > *{min-width:0}
+
+/* the one place a photograph appears on this site, so it carries the rule that
+   the eyebrow carries everywhere else */
+.sk-portrait img{width:100%;height:auto;border-radius:var(--radius)}
+.sk-portrait figcaption{margin-top:var(--space-4);padding-top:var(--space-3);
+  border-top:2px solid var(--rule)}
+.sk-portrait b{display:block;font-family:var(--serif);font-weight:400;
+  font-size:19px;line-height:1.3;color:var(--ink)}
+.sk-portrait i{display:block;margin-top:var(--space-1);font-style:normal;
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mute)}
+.sk-portrait a{display:inline-block;margin-top:var(--space-3);font-size:12.5px;
+  font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* role left, organisation right. a table would need a min-width and a scroller
+   for two columns of prose, so this is a list that happens to align */
+.sk-cv{margin-top:var(--space-6);border-top:1px solid var(--line)}
+.sk-cv li{display:grid;grid-template-columns:1fr 300px;gap:var(--space-5);
+  padding-block:var(--space-4);border-bottom:1px solid var(--line-2)}
+.sk-cv li:last-child{border-bottom:0}
+.sk-cv .r{font-size:16px;line-height:1.45;color:var(--ink)}
+.sk-cv .o{font-size:14px;line-height:1.5;color:var(--soft)}
+
+.sk-boards{margin-top:var(--space-6);border-top:1px solid var(--line)}
+.sk-boards > div{padding-block:var(--space-5);border-bottom:1px solid var(--line-2)}
+.sk-boards > div:last-child{border-bottom:0}
+.sk-boards p{margin-top:var(--space-3);font-size:15px;line-height:1.7;
+  color:var(--soft);max-width:70ch}
+
+.sk-out{margin-top:var(--space-7);display:flex;flex-wrap:wrap;
+  gap:var(--space-5);align-items:center}
+
+@media (max-width:760px){
+  .sk-bio{grid-template-columns:1fr;gap:var(--space-7)}
+  .sk-portrait{order:-1;max-width:300px}
+}
+@media (max-width:640px){
+  .sk-cv li{grid-template-columns:1fr;gap:var(--space-1)}
+}
