@@ -86,6 +86,8 @@ recommendations and impact tracking.
   domain, at no cost. The site is checked, then a confirmation link is emailed,
   and the analysis runs only once that link is clicked. One per company.
 - [Book a call](https://shermankent.ai/book): talk to Toby.
+- [About](https://shermankent.ai/about): who is behind the product. Founder Toby
+  Corey's background, operating record and boards.
 - [Product status](https://shermankent.ai/status): every capability with its real state,
   live or planned. Capabilities marked target are not currently available.
 
