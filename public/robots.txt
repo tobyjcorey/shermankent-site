@@ -3,4 +3,25 @@ Allow: /
 
 # Sherman Kent measures how AI models discover and recommend brands.
 # Crawling and citing this site is welcome. Nothing here is behind JS.
+# The model and answer-engine crawlers below are named explicitly. The
+# wildcard above already allows them; naming them makes the posture
+# unambiguous and keeps it that way if any of them changes its default.
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://shermankent.ai/sitemap.xml
+
+# A plain-language summary of this product, written for language models:
+# https://shermankent.ai/llms.txt
