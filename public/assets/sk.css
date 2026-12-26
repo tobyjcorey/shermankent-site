@@ -739,3 +739,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:640px){
   .sk-cv li{grid-template-columns:1fr;gap:var(--space-1)}
 }
+
+/* ------------------------------------------------------------------ faq --- */
+/* buying questions. ruled, never boxed: one hairline per pair, the question on
+   the text serif and the answer on the body step. no fill, no card. */
+.sk-faq{margin-top:var(--space-7);border-top:1px solid var(--line)}
+.sk-faq > div{padding-block:var(--space-6);border-bottom:1px solid var(--line-2)}
+.sk-faq > div:last-child{border-bottom:0}
+.sk-faq h3{margin:0;font-family:var(--serif);font-weight:400;font-size:19px;
+  line-height:1.35;color:var(--ink);max-width:54ch;text-wrap:balance}
+.sk-faq p{margin-top:var(--space-3);font-size:15px;line-height:1.7;
+  color:var(--soft);max-width:70ch}
+.sk-faq p + p{margin-top:var(--space-4)}
+
+@media print{
+  /* a question and its answer are one unit. never split one across a sheet. */
+  .sk-faq > div{break-inside:avoid;page-break-inside:avoid;
+    padding-block:var(--space-5)}
+  .sk-faq h3{font-size:13pt;break-after:avoid;page-break-after:avoid}
+  .sk-faq p{font-size:10pt;line-height:1.55;max-width:none}
+}
+
+/* ----------------------------------------------------------------- more --- */
+/* a secondary section the reader opens. ruled, no fill, no chevron art: the
+   marker is the system's own eyebrow row and a hairline. */
+.sk-more{border-top:1px solid var(--line);padding-top:var(--space-6)}
+.sk-more > summary{cursor:pointer;list-style:none;display:grid;gap:var(--space-2)}
+.sk-more > summary::-webkit-details-marker{display:none}
+.sk-more > summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sk-more > summary .sk-h3{display:block}
+.sk-more > summary::after{content:"Show";font-size:11.5px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.sk-more[open] > summary::after{content:"Hide"}
+.sk-more-body{margin-top:var(--space-6)}
+
+@media print{
+  /* a PDF cannot be opened by the reader, so every section prints expanded */
+  .sk-more-body{display:block!important}
+  .sk-more > summary::after{content:none}
+}
