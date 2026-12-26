@@ -78,9 +78,11 @@ recommendations and impact tracking.
   question derivation through BrandGraph, BrandSource, verification and impact
   measurement, including the limits of what it claims.
 - [Compare](https://shermankent.ai/compare): Sherman Kent against Profound, Peec AI,
-  Promptwatch, Otterly.AI and the Semrush AI Toolkit, with every competitor cell
-  read from that company's own documentation and linked, and the date it was
-  read.
+  Promptwatch, Otterly.AI and the Semrush AI Toolkit. Opens with two anonymised customer
+  findings an aggregate visibility score hides, then where the buying questions come from,
+  the Analyst working on one of those findings, five capability matrices with every
+  competitor cell read from that company's own documentation and dated, and
+  thirteen answered buyer questions.
 - [Pricing](https://shermankent.ai/pricing): the plan and common questions.
 - [Free Snapshot](https://shermankent.ai/snapshot): a one-time baseline reading on your own
   domain, at no cost. The site is checked, then a confirmation link is emailed,
